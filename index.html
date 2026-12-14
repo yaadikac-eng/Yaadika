@@ -1,4 +1,4 @@
-<!doctype html>
+!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -172,6 +172,11 @@
     .card ul { padding-inline-start: 1.18rem; margin: .9rem 0 1.25rem; }
     .card li + li { margin-top: .2rem; }
     .card .button { margin-top: auto; }
+    .starter-actions { display: grid; gap: .55rem; margin-top: auto; }
+    .starter-actions .button { margin-top: 0; }
+    .starter-actions button { font: inherit; font-weight: 700; }
+    .starter-actions button:disabled { background: var(--lavender); color: var(--plum); cursor: default; }
+    .checkout-status { margin: 0; color: var(--muted); font-size: .88rem; }
     .sales-note { margin-top: 1.25rem; color: var(--muted); font-size: .93rem; }
     .contact-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.5rem 4rem; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
@@ -280,7 +285,11 @@
               <li>Stock manager</li>
               <li>Business dashboard</li>
             </ul>
-            <a class="button" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20Starter%20Edition%20Enquiry">Enquire about Starter</a>
+            <div class="starter-actions">
+              <button class="button" type="button" disabled aria-describedby="starter-checkout-status">Buy Starter</button>
+              <p class="checkout-status" id="starter-checkout-status">Online checkout coming soon.</p>
+              <a class="button button-outline" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20Starter%20Edition%20Enquiry">Enquire about Starter</a>
+            </div>
           </article>
           <article class="card">
             <p class="status">Planned edition</p>
