@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the YAADIKA Business Management Toolkit, an Excel workbook for tracking sales, expenses, stock and business goals.">
+  <meta name="theme-color" content="#28113f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YAADIKA | Business Management Toolkit">
+  <meta property="og:description" content="Practical Excel tools for entrepreneurs, side hustlers and growing businesses.">
+  <title>YAADIKA | The Digital Wealth Company</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --plum: #28113f;
+      --plum-dark: #1b0b2a;
+      --gold: #d8b56d;
+      --cream: #faf7f0;
+      --ink: #241b2c;
+      --muted: #605568;
+      --lavender: #f2edf5;
+      --line: #e5dce8;
+      --paper: #fffdf9;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #8b57a7; outline-offset: 4px; }
+    [id] { scroll-margin-top: 1rem; }
+    .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      z-index: 1;
+      top: .5rem;
+      left: .5rem;
+      padding: .65rem 1rem;
+      background: var(--gold);
+      color: var(--plum-dark);
+      transform: translateY(-150%);
+    }
+    .skip:focus { transform: none; }
+    header, footer { background: var(--plum-dark); color: #f4eaf8; }
+    .masthead, .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 2rem;
+    }
+    .masthead { min-height: 5.5rem; padding-block: .8rem; }
+    .brand { display: inline-flex; flex-direction: column; text-decoration: none; }
+    .brand strong { color: var(--gold); font: bold 1.7rem/1.15 var(--serif); letter-spacing: .16em; }
+    .brand span { font-size: .72rem; letter-spacing: .12em; }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; }
+    nav a { padding-block: .65rem; text-decoration: none; }
+    nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .25em; }
+    header a:focus-visible, .hero a:focus-visible, footer a:focus-visible { outline-color: var(--gold); }
+    .hero {
+      background: radial-gradient(ellipse at 85% 15%, #512e69, transparent 55%), var(--plum);
+      border-top: 1px solid #fff2;
+      color: white;
+      padding-block: clamp(3.5rem, 8vw, 7rem);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .eyebrow {
+      color: #705021;
+      font-size: .86rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .hero .eyebrow { color: var(--gold); }
+    h1, h2 { font-family: var(--serif); line-height: 1.08; }
+    h1 { margin: .9rem 0 1.1rem; font-size: clamp(2.65rem, 5.5vw, 5rem); text-wrap: balance; }
+    h2 { color: var(--plum); font-size: clamp(2rem, 4vw, 3.35rem); text-wrap: balance; }
+    h3 { color: var(--plum); font-size: 1.2rem; line-height: 1.25; }
+    .hero-copy { max-width: 35rem; color: #eee0f2; font-size: 1.13rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .65rem 1.05rem;
+      border: 1px solid transparent;
+      border-radius: .4rem;
+      background: var(--plum);
+      color: white;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button:hover { background: #482463; }
+    .button-gold { background: var(--gold); color: var(--plum-dark); }
+    .button-gold:hover { background: #e8c783; }
+    .button-outline { border-color: #735d7d; background: transparent; color: var(--plum); }
+    .button-outline:hover { background: var(--lavender); }
+    .hero .button { margin-top: 1.5rem; }
+
+    .example {
+      overflow: hidden;
+      border: 1px solid #e8d5ef80;
+      border-radius: .9rem;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 1.5rem 4rem #14091e55;
+    }
+    .example figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem 1rem;
+      justify-content: space-between;
+      padding: .85rem 1.1rem;
+      background: var(--plum-dark);
+      color: #fff;
+    }
+    .example figcaption span { color: #edcc89; font-size: .85rem; }
+    .example-inner { padding: clamp(.85rem, 2.5vw, 1.5rem); }
+    .example-inner h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+    thead { background: var(--lavender); color: var(--plum); }
+    .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .example p { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
+
+    section:not(.hero) { padding-block: clamp(3.25rem, 7vw, 6rem); }
+    .section-intro { max-width: 43rem; margin-top: .75rem; color: var(--muted); }
+    section h2 { margin-top: .35rem; }
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .workflow article { border-top: 2px solid var(--gold); padding-top: 1rem; }
+    .workflow p { margin-top: .45rem; color: var(--muted); }
+    .editions { background: var(--lavender); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid #dacde1;
+      border-radius: .75rem;
+      background: var(--paper);
+      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    }
+    .card-starter { border-top: .3rem solid #b88d40; }
+    .card .status { margin-bottom: .75rem; color: #705021; font-size: .88rem; font-weight: 750; }
+    .price { margin-block: .6rem; color: var(--plum); }
+    .price strong { font: bold 2.1rem/1.15 var(--serif); }
+    .price span { font-size: .9rem; color: var(--muted); }
+    .card > p:not(.status, .price) { color: var(--muted); }
+    .card ul { padding-inline-start: 1.18rem; margin: .9rem 0 1.25rem; }
+    .card li + li { margin-top: .2rem; }
+    .card .button { margin-top: auto; }
+    .starter-actions { display: grid; gap: .55rem; margin-top: auto; }
+    .starter-actions .button { margin-top: 0; }
+    .starter-actions button { font: inherit; font-weight: 700; }
+    .starter-actions button:disabled { background: var(--lavender); color: var(--plum); cursor: default; }
+    .checkout-status { margin: 0; color: var(--muted); font-size: .88rem; }
+    .sales-note { margin-top: 1.25rem; color: var(--muted); font-size: .93rem; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.5rem 4rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .address { display: inline-block; margin-top: .85rem; overflow-wrap: anywhere; color: var(--plum); text-underline-offset: .2em; }
+    .footer-row { padding-block: 1.75rem; }
+    .footer-row p { font-size: .86rem; }
+    .footer-row p a { text-underline-offset: .2em; }
+
+    @media (max-width: 53rem) {
+      .hero-layout, .contact-layout { grid-template-columns: 1fr; }
+      .example { max-width: 34rem; }
+      .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    }
+    @media (max-width: 36rem) {
+      .masthead { gap: .55rem; }
+      .masthead .brand { width: 100%; }
+      .workflow { grid-template-columns: 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top">
+        <strong>YAADIKA</strong>
+        <span>THE DIGITAL WEALTH COMPANY</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#toolkit">Toolkit</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">Create. Automate. Earn. Grow.</p>
+          <h1 id="hero-heading">Run your business with greater clarity.</h1>
+          <p class="hero-copy">Organise sales, expenses, stock and goals in one Excel workbook built for entrepreneurs, side hustlers and growing businesses.</p>
+          <a class="button button-gold" href="#toolkit">Explore the toolkit</a>
+        </div>
+
+        <figure class="example">
+          <figcaption><strong>Starter Edition</strong><span>Illustrative example</span></figcaption>
+          <div class="example-inner">
+            <h2>Sales register</h2>
+            <table aria-label="Example of sales recorded in Zambian kwacha">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col" class="amount">Qty</th><th scope="col" class="amount">Line total</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Notebook</td><td class="amount">4</td><td class="amount">K 240</td></tr>
+                <tr><td>Desk planner</td><td class="amount">2</td><td class="amount">K 180</td></tr>
+                <tr><td>Tote bag</td><td class="amount">3</td><td class="amount">K 225</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="2">Total sales</th><td class="amount"><strong>K 645</strong></td></tr>
+              </tfoot>
+            </table>
+            <p>Enter a quantity and unit price to calculate each sale.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <p class="eyebrow">About YAADIKA</p>
+        <h2 id="about-heading">Simple systems. Better business decisions.</h2>
+        <p class="section-intro">YAADIKA creates digital tools for everyday business operations. The Business Management Toolkit is our first release, with a getting-started guide to help you set up your records.</p>
+        <div class="workflow">
+          <article>
+            <h3>Plan your next steps</h3>
+            <p>Set business goals and record the actions and deadlines that go with them.</p>
+          </article>
+          <article>
+            <h3>Track daily activity</h3>
+            <p>Record sales, track money coming in and going out, and monitor stock balances.</p>
+          </article>
+          <article>
+            <h3>Review your numbers</h3>
+            <p>Use the dashboard to see how the business is doing and identify what needs attention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editions" id="toolkit" aria-labelledby="toolkit-heading">
+      <div class="wrap">
+        <h2 id="toolkit-heading">Business Management Toolkit</h2>
+        <p class="section-intro">Ask about the Starter Edition or register your interest in a planned edition. All prices shown are proposed.</p>
+        <div class="cards">
+          <article class="card card-starter">
+            <p class="status">Starter enquiries open</p>
+            <h3>Starter Edition</h3>
+            <p class="price"><strong>K100</strong> <span>ZMW</span></p>
+            <p>An Excel workbook (.xlsx) for individuals, start-ups and side hustlers.</p>
+            <ul>
+              <li>Business planner</li>
+              <li>Sales register</li>
+              <li>Income and expense tracker</li>
+              <li>Stock manager</li>
+              <li>Business dashboard</li>
+            </ul>
+            <div class="starter-actions">
+              <button class="button" type="button" disabled aria-describedby="starter-checkout-status">Buy Starter</button>
+              <p class="checkout-status" id="starter-checkout-status">Online checkout coming soon.</p>
+              <a class="button button-outline" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20Starter%20Edition%20Enquiry">Enquire about Starter</a>
+            </div>
+          </article>
+          <article class="card">
+            <p class="status">Planned edition</p>
+            <h3>Professional Edition</h3>
+            <p class="price"><strong>K250</strong> <span>ZMW</span></p>
+            <p>For small businesses and teams.</p>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Customer register</li>
+              <li>Employee attendance log</li>
+              <li>Expanded templates and monthly review tools</li>
+            </ul>
+            <a class="button button-outline" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20Professional%20Edition%20Interest">Ask about Professional</a>
+          </article>
+          <article class="card">
+            <p class="status">Planned edition</p>
+            <h3>International Edition</h3>
+            <p class="price"><strong>$9.99</strong> <span>USD</span></p>
+            <p>For customers outside Zambia.</p>
+            <ul>
+              <li>Business planning</li>
+              <li>Sales and expense registers</li>
+              <li>Stock management and a dashboard</li>
+              <li>USD-labelled workbook</li>
+            </ul>
+            <a class="button button-outline" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20International%20Edition%20Interest">Ask about International</a>
+          </article>
+        </div>
+        <div class="sales-note">
+          <h3>How to get Starter</h3>
+          <p>Email YAADIKA about availability. Once orders open, YAADIKA will confirm the price and payment instructions by email and send the workbook and receipt after payment is verified.</p>
+        </div>
+        <p class="sales-note">Use the toolkit for day-to-day record-keeping. Consult a qualified professional for accounting, tax, employment or legal advice. Keep backups and protect personal information.</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-layout">
+        <h2 id="contact-heading">Contact YAADIKA</h2>
+        <div>
+          <p>Get in touch for product enquiries, support, wholesale or business collaboration.</p>
+          <div class="contact-actions">
+            <a class="button" href="mailto:yaadikadigitalwealth@gmail.com?subject=YAADIKA%20Toolkit%20Enquiry">Email YAADIKA</a>
+            <a class="button button-outline" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yaadikadigitalwealth@gmail.com&amp;su=YAADIKA%20Toolkit%20Enquiry" target="_blank" rel="noopener">Compose in Gmail (new tab)</a>
+          </div>
+          <a class="address" href="mailto:yaadikadigitalwealth@gmail.com">yaadikadigitalwealth@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="#top">
+        <strong>YAADIKA</strong>
+        <span>THE DIGITAL WEALTH COMPANY</span>
+      </a>
+      <p>© 2026 YAADIKA. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
